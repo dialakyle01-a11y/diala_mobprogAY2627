@@ -45,3 +45,15 @@ Through this activity, I learned how to manage Flutter dependencies, analyze sou
 ### Best Practices for Future Development
 
 For future mobile development activities, I will regularly verify my development environment using `flutter doctor`, manage dependencies carefully, and use `flutter analyze` to identify source code issues. I will also maintain an organized project structure, test applications before submission, document encountered errors, and use GitHub for version control and project management.
+
+## Lab Activity 1A: Discussion
+
+During this laboratory activity, I developed a Facebook-style newsfeed application by organizing the Flutter project into separate screens, reusable widgets, and constant files. This approach improved the organization, readability, and maintainability of the source code.
+
+I integrated images into `newsfeed_card.dart` using the `Image.asset()` widget and declared the image asset in `pubspec.yaml`. I used the `hasImage` and `imagePath` parameters to control the dynamic display of images. When a post contains an image, the corresponding asset is displayed. When no image is required, the image section is omitted. A placeholder is displayed when an image is expected but unavailable.
+
+During development, I encountered undefined identifier errors caused by incomplete Dart files. I resolved these errors by completing the necessary source code and ensuring that the files were properly imported. I also encountered an HTTP 404 error when loading an image asset. I resolved this by checking the asset path, configuring `pubspec.yaml`, and rebuilding the Flutter application.
+
+Additionally, I implemented customized profile avatars using the `CircleAvatar` widget and reusable action widgets for the Like, Comment, and Share buttons. The Like and Comment features demonstrate how state management allows the application interface to respond dynamically to user interactions.
+
+Through this activity, I learned the importance of proper file structuring, reusable widgets, conditional rendering, asset management, and troubleshooting. These practices will help me develop more organized and maintainable Flutter applications in the future.

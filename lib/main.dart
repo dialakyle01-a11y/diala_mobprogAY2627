@@ -1,50 +1,33 @@
-
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'screens/home_screen.dart';
+import 'screens/newsfeed_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const DialaFacebook());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class DialaFacebook extends StatelessWidget {
+  const DialaFacebook({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'My First Flutter Application',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Laboratory Activity 0B'),
-          backgroundColor: Colors.blue,
-          foregroundColor: Colors.white,
-        ),
-        body: const Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              FlutterLogo(size: 120),
-              SizedBox(height: 24),
-              Text(
-                'Hello, Flutter!',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 16),
-              Text(
-                'Kyle Reinne S. Diala',
-                style: TextStyle(fontSize: 20),
-              ),
-              Text('INF246MWA'),
-              SizedBox(height: 16),
-              Text('My First Flutter Application'),
-              Text('Mobile Programming | AY 2026-2027'),
-            ],
-          ),
-        ),
-      ),
+    return ScreenUtilInit(
+      designSize: const Size(412, 715),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Facebook Replication',
+          initialRoute: '/home',
+          routes: {
+            '/home': (context) => const HomeScreen(),
+            '/newsfeed': (context) => const Scaffold(body: NewsFeedScreen()),
+          },
+        );
+      },
     );
   }
 }
